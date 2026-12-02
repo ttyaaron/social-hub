@@ -1,0 +1,62 @@
+name: Verify public contact domain
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-contact-domain.yml'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check DNS, valid HTTPS, resources and HTTP redirect
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import socket, ssl, subprocess, urllib.request
+          from html.parser import HTMLParser
+          host = "hi.autumnhid.com"
+          base = "https://" + host + "/"
+          print("DNS addresses:", sorted({x[4][0] for x in socket.getaddrinfo(host, 443)}))
+          result = subprocess.run(["dig", "+short", "CNAME", host], capture_output=True, text=True)
+          print("DNS CNAME:", result.stdout.strip() or "(no CNAME answer)")
+          context = ssl.create_default_context()
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.urls = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "a":
+                      self.urls.append(dict(attrs).get("href"))
+          for file, expected in [("", "text/html"), ("styles.css", "text/css"), ("app.js", None), ("favicon.svg", "image/svg+xml")]:
+              url = base + file
+              with urllib.request.urlopen(url, context=context, timeout=25) as response:
+                  content = response.read()
+                  kind = response.headers.get_content_type()
+                  assert response.status == 200, "Unexpected status"
+                  assert response.url.startswith(base), "Unexpected redirect destination"
+                  if expected:
+                      assert kind == expected, "Unexpected content type: " + kind
+                  else:
+                      assert kind in ("text/javascript", "application/javascript"), "Unexpected JavaScript content type"
+                  print("PASS HTTPS:", url, "status=", response.status, "type=", kind, "bytes=", len(content), "certificate validated")
+                  if file == "":
+                      parser = Links()
+                      parser.feed(content.decode("utf-8"))
+                      for required in [
+                          "https://qm.qq.com/q/6l9w3uMPcc",
+                          "https://x.com/AuthidBai",
+                          "https://www.instagram.com/authidbai",
+                          "https://bsky.app/profile/authidxiaotian.bsky.social"
+                      ]:
+                          assert required in parser.urls, "Missing social link: " + required
+                      print("PASS: all four exact social links present")
+          with urllib.request.urlopen("http://" + host + "/", context=context, timeout=25) as response:
+              final_url = response.url
+              print("HTTP_FINAL_URL:", final_url)
+              if final_url.startswith(base):
+                  print("PASS: HTTP redirects to HTTPS")
+              else:
+                  print("::warning::HTTP is not forced to HTTPS; enable Enforce HTTPS in GitHub Pages settings")
+          PY

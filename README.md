@@ -1,6 +1,6 @@
 # Authid Bai · Social Hub
 
-独立的中英双语数字名片，计划使用 `hi.autumnhid.com`。纯 HTML、CSS、JavaScript，无运行时依赖、数据库或构建步骤。
+独立的中英双语数字名片，正式域名为 `hi.autumnhid.com`（HTTPS 证书仍待就绪）。纯 HTML、CSS、JavaScript，无运行时依赖、数据库或构建步骤。
 
 ## 文件
 
@@ -54,3 +54,19 @@ python3 -m http.server 3000
 ## 验证记录
 
 第一版源码通过连接工具准备。当前 Cloud 环境启动失败，无法进行真实浏览器视觉检查；上线前必须补做 320px、手机与桌面宽度，以及明暗模式和键盘操作检查。源码检查或模拟 DOM 检查不能替代浏览器验收。
+
+## 域名核对与二维码（2026-12-02）
+
+- GitHub CNAME 文件已保存为 `hi.autumnhid.com`。
+- 临时的只读 [联网检查任务](https://github.com/ttyaaron/social-hub/actions/runs/46886292120) 确认 DNS CNAME 为 `ttyaaron.github.io.`，并解析到 GitHub Pages 地址。
+- 同次检查发现服务端 TLS 证书与 `hi.autumnhid.com` 不匹配。HTTPS 在该次检查时尚未就绪，因此没有宣称 HTTP 强制跳转或页面资源已全部通过。
+- 在 Settings → Pages 查看证书状态；证书就绪后开启 Enforce HTTPS，再确认 HTTP 自动转为 HTTPS。不要通过忽略证书错误来验收。
+- 此临时工作流没有 checkout、第三方 action 或仓库写权限，检查后已移除。
+
+二维码的实际内容为完整 URL：`https://hi.autumnhid.com/`。展示文字可以简写为 hi.autumnhid.com。
+
+- [PNG 二维码，528 × 528](assets/qr-hi.png)：适合保存到手机、分享或插入图片。
+- [SVG 矢量二维码](assets/qr-hi.svg)：适合缩放和印刷。
+- 使用 M 级纠错，四周保留 4 模块空白；没有叠加 Logo。
+- 由 qrcode-generator 生成，并用独立的 jsQR 解码器从实际像素验证，解码结果与完整 HTTPS URL 一致。
+- 等 HTTPS 证书正常后再公开分享。以后更改社交账号无需重做二维码，只需更新名片页中的链接。

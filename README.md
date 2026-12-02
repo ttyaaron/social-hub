@@ -1,4 +1,4 @@
-# Authid Bai · Social Hub
+# 伊克 / Eik · 晓天 / Authid — Social Hub
 
 独立的中英双语数字名片，正式地址为 https://hi.autumnhid.com/ （HTTPS 与 HTTP 自动跳转已验证）。纯 HTML、CSS、JavaScript，无运行时依赖、数据库或构建步骤。
 
@@ -7,7 +7,7 @@
 - `index.html`：页面结构、平台链接、昵称和内嵌 SVG 图标。
 - `styles.css`：响应式布局与跟随系统的明暗模式。
 - `app.js`：中英切换和文案；记住选择的语言，存储不可用时仍能操作。
-- `favicon.svg`：本地字母标识。
+- 头像和站点图标：使用站主提供的 Cloudinary PNG，保持原图比例。
 - `THIRD-PARTY-NOTICES.md`、`LICENSES/simple-icons-CC0.txt`：图标来源与许可。
 
 ## 内容与链接
@@ -21,7 +21,7 @@
 
 显示昵称可以使用易读的大小写，与实际链接分别维护。账号链接直接写在 HTML，因此关闭 JavaScript 后仍可访问。
 
-首次根据浏览器语言选择中文或英文，不通过 IP 推断所在地；之后优先使用访客自己选择的语言。没有社交嵌入、外部字体、追踪脚本或第三方图标 CDN 请求。这里的 A 字母标识是第一版的本地标识，后续可替换为经确认的头像。
+首次根据浏览器语言选择中文或英文，不通过 IP 推断所在地；之后优先使用访客自己选择的语言。没有社交嵌入、外部字体、追踪脚本或第三方图标 CDN 请求。头像使用站主指定的 Cloudinary 图片地址，独立于语言切换；以圆角方形完整显示，不使用圆形裁切。
 
 ## 本地查看
 
@@ -72,3 +72,11 @@ python3 -m http.server 3000
 - HTTPS 证书已经通过复查，可以分享。以后更改社交账号无需重做二维码，只需更新名片页中的链接。
 
 网络与证书检查在 GitHub 托管的美国区域 runner 完成；不等同于中国大陆各运营商访问实测，也不代替浏览器视觉验收。
+
+## 角色与称呼
+
+- 伊克 / Eik：角色名，物种是「龙犬 · 狗狗龙 / Dog + Dragon Hybrid」。名字旁标明「（角色）/ (character name)」。
+- 晓天 / Authid：朋友可以使用的称呼，分别放在「可以叫我 / I go by」下方。
+- 页顶问候为「很高兴认识你！ / Good to meet you!」，社交账号地址和昵称仍分别维护。
+- 当前头像来源：https://res.cloudinary.com/dekmp7ltk/image/upload/v1796217381/avatar_square_tbm6o6.png
+- 修改前的恢复点：`0583da9805ab163d5e933f00a54da471325e0407`。

@@ -53,7 +53,7 @@ python3 -m http.server 3000
 
 ## 验证记录
 
-第一版源码通过连接工具准备。当前 Cloud 环境启动失败，无法进行真实浏览器视觉检查；上线前必须补做 320px、手机与桌面宽度，以及明暗模式和键盘操作检查。源码检查或模拟 DOM 检查不能替代浏览器验收。
+初版因 Cloud 环境故障只做了源码检查。本次角色介绍修改已通过真实 Chrome 158 浏览器检查：1440px 桌面中文、390px 手机中文、390px 手机英文深色和 320px 窄屏英文。验证了角色名与朋友称呼、全部替换文案、语言切换和刷新记忆、头像真实加载、键盘操作、四个社交链接及无横向溢出。截图在测试机安装官方 Noto 中文字体后验收，头像使用真实 Cloudinary 图片，没有替代图片。
 
 ## 域名核对与二维码（2026-12-02）
 
@@ -80,3 +80,5 @@ python3 -m http.server 3000
 - 页顶问候为「很高兴认识你！ / Good to meet you!」，社交账号地址和昵称仍分别维护。
 - 当前头像来源：https://res.cloudinary.com/dekmp7ltk/image/upload/v1796217381/avatar_square_tbm6o6.png
 - 修改前的恢复点：`0583da9805ab163d5e933f00a54da471325e0407`。
+
+本次浏览器检查：[Review Eik contact design](https://github.com/ttyaaron/social-hub/actions/runs/46894799862)。检查仅在独立开发分支运行，使用临时浏览器驱动和测试字体，站点本身没有新增 npm 或构建依赖；测试工作流在完成后移除。

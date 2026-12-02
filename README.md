@@ -1,6 +1,6 @@
 # Authid Bai · Social Hub
 
-独立的中英双语数字名片，正式域名为 `hi.autumnhid.com`（HTTPS 证书仍待就绪）。纯 HTML、CSS、JavaScript，无运行时依赖、数据库或构建步骤。
+独立的中英双语数字名片，正式地址为 https://hi.autumnhid.com/ （HTTPS 与 HTTP 自动跳转已验证）。纯 HTML、CSS、JavaScript，无运行时依赖、数据库或构建步骤。
 
 ## 文件
 
@@ -59,8 +59,8 @@ python3 -m http.server 3000
 
 - GitHub CNAME 文件已保存为 `hi.autumnhid.com`。
 - 临时的只读 [联网检查任务](https://github.com/ttyaaron/social-hub/actions/runs/46886292120) 确认 DNS CNAME 为 `ttyaaron.github.io.`，并解析到 GitHub Pages 地址。
-- 同次检查发现服务端 TLS 证书与 `hi.autumnhid.com` 不匹配。HTTPS 在该次检查时尚未就绪，因此没有宣称 HTTP 强制跳转或页面资源已全部通过。
-- 在 Settings → Pages 查看证书状态；证书就绪后开启 Enforce HTTPS，再确认 HTTP 自动转为 HTTPS。不要通过忽略证书错误来验收。
+- 首次检查发现服务端 TLS 证书与 `hi.autumnhid.com` 不匹配。当时证书尚未就绪；随后对同一只读任务进行复查，证书已通过正常校验。
+- 最新复查（北京时间 2026-12-02 21:02）确认首页、styles.css、app.js、favicon.svg 均通过有效证书返回 HTTP 200；四个指定社交链接齐全；HTTP 请求最终自动跳转为 HTTPS。
 - 此临时工作流没有 checkout、第三方 action 或仓库写权限，检查后已移除。
 
 二维码的实际内容为完整 URL：`https://hi.autumnhid.com/`。展示文字可以简写为 hi.autumnhid.com。
@@ -69,4 +69,6 @@ python3 -m http.server 3000
 - [SVG 矢量二维码](assets/qr-hi.svg)：适合缩放和印刷。
 - 使用 M 级纠错，四周保留 4 模块空白；没有叠加 Logo。
 - 由 qrcode-generator 生成，并用独立的 jsQR 解码器从实际像素验证，解码结果与完整 HTTPS URL 一致。
-- 等 HTTPS 证书正常后再公开分享。以后更改社交账号无需重做二维码，只需更新名片页中的链接。
+- HTTPS 证书已经通过复查，可以分享。以后更改社交账号无需重做二维码，只需更新名片页中的链接。
+
+网络与证书检查在 GitHub 托管的美国区域 runner 完成；不等同于中国大陆各运营商访问实测，也不代替浏览器视觉验收。

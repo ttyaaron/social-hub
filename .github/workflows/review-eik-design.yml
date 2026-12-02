@@ -90,7 +90,7 @@ jobs:
               assert.ok(await page.evaluate(()=>['A','BUTTON'].includes(document.activeElement.tagName)));
               assert.deepEqual(errors,[]);
               await page.evaluate(()=>document.activeElement?.blur());
-    emit(c.name,await page.screenshot({type:'jpeg',quality:72,fullPage:true}));
+              emit(c.name,await page.screenshot({type:'jpeg',quality:72,fullPage:true}));
               console.log('PASS_BROWSER:'+c.name+':'+JSON.stringify(geometry));
              } catch(error) {
               emit('failure-'+c.name,await page.screenshot({type:'jpeg',quality:65,fullPage:true}));

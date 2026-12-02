@@ -2,22 +2,28 @@
   'use strict';
   const copy = {
     zh: {
-      title: '伊克的社交名片 · Authid Bai',
-      description: '伊克 / Authid Bai 的数字名片。在 QQ、X、Instagram 和 Bluesky 找到我。',
-      eyebrow: '很高兴认识你', name: '伊克', nameNote: 'Authid Bai',
-      intro: '见面不止一种方式。选一个你常用的平台，和我打个招呼。',
-      blog: '读读我的博客', connections: '保持联系', sectionNote: '从这里开始',
-      connectionNote: '用你觉得自在的方式联系我。',
-      newTab: '（在新标签页打开）', footer: '在互联网的一角，保持联系。'
+      title: '很高兴认识你！ · 伊克 / 晓天',
+      description: '伊克是我的龙犬角色，朋友们可以叫我晓天。在这里找到我的 QQ、X、Instagram 和 Bluesky。',
+      greeting: '很高兴认识你！',
+      eyebrow: '我叫', name: '伊克', characterNote: '（角色）',
+      aliasLabel: '可以叫我', aliasName: '晓天',
+      avatarAlt: '伊克的龙犬角色头像',
+      intro: '龙犬 · 狗狗龙',
+      blog: '读读我的博客', connections: '从这里开始认识我：', sectionNote: '多多指教！',
+      connectionNote: '以上方式都有几率捕捉我！',
+      newTab: '（在新标签页打开）', footer: '伊克正在探索世界！'
     },
     en: {
-      title: 'Authid Bai · Contact & Social',
-      description: 'The digital calling card of Authid Bai. Find me on QQ, X, Instagram and Bluesky.',
-      eyebrow: 'GOOD TO MEET YOU', name: 'Authid Bai', nameNote: '伊克',
-      intro: 'There is more than one way to say hello. Find me on your favorite platform.',
-      blog: 'Read my blog', connections: 'Stay in touch', sectionNote: 'A place to start',
-      connectionNote: 'Whichever feels most like you.',
-      newTab: ' (opens in a new tab)', footer: 'A small corner of the internet. A way to stay in touch.'
+      title: 'Good to meet you! · Eik / Authid',
+      description: 'Eik is my dog–dragon character. Friends can call me Authid.',
+      greeting: 'Good to meet you!',
+      eyebrow: 'My name is', name: 'Eik', characterNote: '(character name)',
+      aliasLabel: 'I go by', aliasName: 'Authid',
+      avatarAlt: 'Eik, my dog–dragon character',
+      intro: 'Dog + Dragon Hybrid',
+      blog: 'Read my blog', connections: "Here's where to find me:", sectionNote: 'Come say hi!',
+      connectionNote: 'You might catch me on any of these!',
+      newTab: ' (opens in a new tab)', footer: 'Eik is currently exploring the world!'
     }
   };
   const storageKey = 'authid-social-hub-language';
@@ -42,6 +48,10 @@
     document.querySelectorAll('[data-i18n]').forEach(element => {
       const key = element.dataset.i18n;
       if (Object.hasOwn(text, key)) element.textContent = text[key];
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(element => {
+      const key = element.dataset.i18nAlt;
+      if (Object.hasOwn(text, key)) element.setAttribute('alt', text[key]);
     });
     document.querySelectorAll('[data-language]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.language === language));

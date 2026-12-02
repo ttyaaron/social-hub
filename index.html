@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="伊克 / Authid Bai 的数字名片。在 QQ、X、Instagram 和 Bluesky 找到我。">
+  <meta name="description" content="伊克是我的龙犬角色，朋友们可以叫我晓天。在这里找到我的 QQ、X、Instagram 和 Bluesky。">
   <link rel="canonical" href="https://hi.autumnhid.com/">
   <meta property="og:url" content="https://hi.autumnhid.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Authid Bai · Contact & Social">
-  <meta property="og:description" content="伊克 / Authid Bai. Find me on QQ, X, Instagram and Bluesky.">
+  <meta property="og:title" content="Good to meet you! · Eik / Authid">
+  <meta property="og:description" content="Eik is my dog–dragon character. Friends can call me Authid.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>伊克的社交名片 · Authid Bai</title>
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
+  <title>很高兴认识你！ · 伊克 / 晓天</title>
+  <link rel="icon" href="https://res.cloudinary.com/dekmp7ltk/image/upload/v1796217381/avatar_square_tbm6o6.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css?v=20261202-eik">
+  <script src="./app.js?v=20261202-eik" defer></script>
 </head>
 <body>
   <div class="page">
     <header class="masthead">
-      <a class="wordmark" href="./" aria-label="Authid Bai">Authid Bai<span aria-hidden="true">.</span></a>
+      <a class="wordmark" href="./" data-i18n="greeting">很高兴认识你！</a>
       <div class="language-switch" role="group" aria-label="Language / 语言" hidden>
         <button type="button" data-language="zh" lang="zh-CN" aria-pressed="true" aria-label="切换到中文">中文</button>
         <button type="button" data-language="en" lang="en" aria-pressed="false" aria-label="Switch to English">EN</button>
@@ -27,19 +27,27 @@
     </header>
     <main id="main" class="business-card">
       <section class="introduction" aria-labelledby="name">
-        <div class="monogram" aria-hidden="true">A</div>
-        <p class="eyebrow" data-i18n="eyebrow">很高兴认识你</p>
-        <h1 id="name" data-i18n="name">伊克</h1>
-        <p class="name-note" data-i18n="nameNote">Authid Bai</p>
-        <p class="introduction-copy" data-i18n="intro">见面不止一种方式。选一个你常用的平台，和我打个招呼。</p>
+        <img class="profile-avatar" src="https://res.cloudinary.com/dekmp7ltk/image/upload/v1796217381/avatar_square_tbm6o6.png" width="160" height="160" alt="伊克的龙犬角色头像" data-i18n-alt="avatarAlt" decoding="async" fetchpriority="high">
+        <div class="character-intro">
+          <p class="eyebrow" data-i18n="eyebrow">我叫</p>
+          <div class="name-line">
+            <h1 id="name" data-i18n="name" aria-describedby="character-note">伊克</h1>
+            <span id="character-note" class="role-note" data-i18n="characterNote">（角色）</span>
+          </div>
+          <p class="species" data-i18n="intro">龙犬 · 狗狗龙</p>
+        </div>
+        <div class="nickname-intro">
+          <p class="eyebrow" data-i18n="aliasLabel">可以叫我</p>
+          <h2 class="alias-name" data-i18n="aliasName">晓天</h2>
+        </div>
         <a class="blog-link" href="https://autumnhid.com/" target="_blank" rel="noopener noreferrer">
           <span data-i18n="blog">读读我的博客</span><span class="sr-only" data-i18n="newTab">（在新标签页打开）</span>
         </a>
       </section>
       <section class="connections" aria-labelledby="connections-title">
         <div class="section-heading">
-          <h2 id="connections-title" data-i18n="connections">保持联系</h2>
-          <span class="section-note" data-i18n="sectionNote">从这里开始</span>
+          <h2 id="connections-title" data-i18n="connections">从这里开始认识我：</h2>
+          <span class="section-note" data-i18n="sectionNote">多多指教！</span>
         </div>
         <ul class="social-links">
           <li>
@@ -71,12 +79,12 @@
             </a>
           </li>
         </ul>
-        <p class="connection-note" data-i18n="connectionNote">用你觉得自在的方式联系我。</p>
+        <p class="connection-note" data-i18n="connectionNote">以上方式都有几率捕捉我！</p>
       </section>
     </main>
     <footer class="footer">
-      <p>© <span id="year">2026</span> Authid Bai</p>
-      <p data-i18n="footer">在互联网的一角，保持联系。</p>
+      <p>© <span id="year">2026</span> Authid</p>
+      <p data-i18n="footer">伊克正在探索世界！</p>
     </footer>
   </div>
 </body>

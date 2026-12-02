@@ -1,12 +1,12 @@
 :root {
   color-scheme: light dark;
-  --page: #f8f9f8;
-  --ink: #222c29;
-  --muted: #626e68;
-  --line: #d7dfda;
-  --accent: #245f49;
-  --mark: #e6eee8;
-  --control: #edf1ed;
+  --page: #f7f9fc;
+  --ink: #202d3b;
+  --muted: #647080;
+  --line: #d6dee8;
+  --accent: #245b83;
+  --mark: #e6eef7;
+  --control: #e7eef6;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -62,7 +62,7 @@ h1, .alias-name { margin: 0; font-family: "Iowan Old Style", "Palatino Linotype"
   .social-link { min-height: 86px; }
 }
 @media (prefers-color-scheme: dark) {
-  :root { --page: #171d1a; --ink: #edf2ee; --muted: #abb7ae; --line: #36423a; --accent: #a4d8bb; --mark: #25372c; --control: #29352d; }
+  :root { --page: #141c26; --ink: #edf3fa; --muted: #adbdd0; --line: #334358; --accent: #a7d7fa; --mark: #243348; --control: #233247; }
 }
 @media (prefers-reduced-motion: no-preference) {
   a, button { transition: color 160ms ease, background-color 160ms ease; }

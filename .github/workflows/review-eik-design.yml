@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
+      - name: Install Chinese fonts for faithful screenshots
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - name: Install a temporary browser driver
         run: npm install --prefix "$RUNNER_TEMP/eik-review" --no-save --package-lock=false playwright-core@1.57.0
       - name: Read proposed public source and check real browser layouts
@@ -87,7 +89,8 @@ jobs:
               await page.keyboard.press('Tab');
               assert.ok(await page.evaluate(()=>['A','BUTTON'].includes(document.activeElement.tagName)));
               assert.deepEqual(errors,[]);
-              emit(c.name,await page.screenshot({type:'jpeg',quality:72,fullPage:true}));
+              await page.evaluate(()=>document.activeElement?.blur());
+    emit(c.name,await page.screenshot({type:'jpeg',quality:72,fullPage:true}));
               console.log('PASS_BROWSER:'+c.name+':'+JSON.stringify(geometry));
              } catch(error) {
               emit('failure-'+c.name,await page.screenshot({type:'jpeg',quality:65,fullPage:true}));

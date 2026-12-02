@@ -14,10 +14,10 @@
 
 | 平台 | 显示昵称 | 地址 |
 | --- | --- | --- |
-| QQ | @伊克 | https://qm.qq.com/q/6l9w3uMPcc |
 | X | @AuthidBai | https://x.com/AuthidBai |
 | Instagram | @AuthidBai | https://www.instagram.com/authidbai |
 | Bluesky | @authidxiaotian.bsky.social | https://bsky.app/profile/authidxiaotian.bsky.social |
+| QQ | @伊克 · 2282803992 | https://qm.qq.com/q/6l9w3uMPcc |
 
 显示昵称可以使用易读的大小写，与实际链接分别维护。账号链接直接写在 HTML，因此关闭 JavaScript 后仍可访问。
 
@@ -75,8 +75,8 @@ python3 -m http.server 3000
 
 ## 角色与称呼
 
-- 伊克 / Eik：角色名，物种是「龙犬 · 狗狗龙 / Dog + Dragon Hybrid」。名字旁标明「（角色）/ (character name)」。
-- 晓天 / Authid：朋友可以使用的称呼，分别放在「可以叫我 / I go by」下方。
+- 伊克 / Eik：角色名，物种是「龙犬 · 狗狗龙 / Dog + Dragon Hybrid」。名字旁标明「（角色名）/ (character name)」。
+- 晓天 / Authid：朋友可以使用的称呼，分别放在「也可以叫我 / I also go by」下方。
 - 页顶问候为「很高兴认识你！ / Good to meet you!」，社交账号地址和昵称仍分别维护。
 - 当前头像来源：https://res.cloudinary.com/dekmp7ltk/image/upload/v1796217381/avatar_square_tbm6o6.png
 - 修改前的恢复点：`0583da9805ab163d5e933f00a54da471325e0407`。
